@@ -15,5 +15,7 @@ RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags=
 FROM gcr.io/distroless/static-debian12:nonroot
 COPY --from=build /out/hello /hello
 EXPOSE 8080
-USER nonroot:nonroot
+# Numeric (65532 is distroless's "nonroot"): Kubernetes can only verify runAsNonRoot
+# for a numeric user, and refuses to start the container otherwise.
+USER 65532:65532
 ENTRYPOINT ["/hello"]
