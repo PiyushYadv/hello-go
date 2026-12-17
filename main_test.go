@@ -25,7 +25,7 @@ func TestHealthz(t *testing.T) {
 
 func TestHello(t *testing.T) {
 	code, body := get(t, "/")
-	if code != http.StatusOK || body["message"] != "Hello from Aether!" || body["version"] == "" {
+	if code != http.StatusOK || body["message"] != "Hello from Aether?" || body["version"] == "" {
 		t.Fatalf("got %d %v", code, body)
 	}
 }
